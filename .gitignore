@@ -1,0 +1,23 @@
+# Secrets & environment
+.env
+*.env
+!.env.example
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local generated databases (auto-rebuilt from data/documents/)
+data/local_agent.db
+data/*.duckdb
+data/*.duckdb.wal
+data/chroma_db/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

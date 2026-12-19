@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personalized AI Agent — M Jaqulin Simran</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-avatar">JS</div>
+      <div>
+        <h1>M Jaqulin Simran <span class="brand-divider">·</span> Personalized AI Agent</h1>
+        <p class="subtitle">Resume-grounded RAG assistant · IT Asset Management (9+ Years)</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span class="pill pill-blue" id="pill-llm">LLM: Loading…</span>
+      <span class="pill pill-slate" id="pill-db">DB: Loading…</span>
+      <span class="pill pill-green" id="pill-cal">Calendar: Loading…</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="chat">💬 Agent Chat & Workflow</button>
+    <button class="tab-btn" data-tab="documents">📄 Personal Documents</button>
+    <button class="tab-btn" data-tab="calendar">📅 Calendar Tool</button>
+    <button class="tab-btn" data-tab="settings">⚙️ LLM & API Settings</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: CHAT & LIVE WORKFLOW -->
+    <section id="tab-chat" class="tab-panel active">
+      <!-- Live Architecture Visualizer matching user's diagram -->
+      <div class="workflow-card">
+        <div class="workflow-header">
+          <span class="workflow-title">Live Agent Workflow (Personalization RAG + Calendar Tool)</span>
+          <span class="workflow-meta" id="workflow-meta">Ready — ask a question to trace execution</span>
+        </div>
+        <div class="diagram-wrap">
+          <svg class="workflow-svg" viewBox="0 0 920 220" preserveAspectRatio="xMidYMid meet" aria-label="Personalized AI Agent Workflow Diagram">
+            <defs>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"></path>
+              </marker>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"></path>
+              </marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c05621"></path>
+              </marker>
+              <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"></path>
+              </marker>
+            </defs>
+
+            <!-- Connectors -->
+            <line id="edge-prompt-llm" class="edge" x1="210" y1="54" x2="342" y2="54" stroke="#2f855a" stroke-width="2.5" marker-end="url(#arrow-green)" />
+            <line id="edge-llm-resp" class="edge" x1="578" y1="54" x2="704" y2="54" stroke="#c05621" stroke-width="2.5" marker-end="url(#arrow-amber)" />
+            <line id="edge-docs-db" class="edge" x1="210" y1="168" x2="342" y2="168" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+            <!-- RAG Bidirectional Arrows -->
+            <line id="edge-llm-db" class="edge" x1="425" y1="92" x2="425" y2="132" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)" />
+            <line id="edge-db-llm" class="edge" x1="495" y1="134" x2="495" y2="94" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)" />
+            <text x="415" y="116" text-anchor="end" class="edge-label">query</text>
+            <text x="505" y="116" text-anchor="start" class="edge-label">context</text>
+
+            <!-- Calendar Bidirectional Arrows -->
+            <line id="edge-llm-cal" class="edge" x1="560" y1="92" x2="704" y2="148" stroke="#2f855a" stroke-width="2.1" marker-end="url(#arrow-green)" />
+            <line id="edge-cal-llm" class="edge" x1="712" y1="134" x2="578" y2="80" stroke="#2f855a" stroke-width="2.1" marker-end="url(#arrow-green)" />
+
+            <!-- Node: Prompt -->
+            <g class="wf-node node-green" id="node-prompt">
+              <rect x="20" y="18" width="190" height="72" rx="14" />
+              <text x="115" y="50" class="node-title">Prompt</text>
+              <text x="115" y="70" class="node-sub" id="sub-prompt">User question</text>
+            </g>
+
+            <!-- Node: LLM Backend -->
+            <g class="wf-node node-blue" id="node-llm">
+              <rect x="346" y="16" width="230" height="76" rx="14" />
+              <text x="461" y="45" class="node-title">LLM Backend</text>
+              <text x="461" y="65" class="node-sub" id="sub-llm">Grounded RAG Engine</text>
+              <text x="461" y="81" class="node-time" id="time-llm"></text>
+            </g>
+
+            <!-- Node: Response -->
+            <g class="wf-node node-amber" id="node-response">
+              <rect x="708" y="18" width="192" height="72" rx="14" />
+              <text x="804" y="50" class="node-title">Response</text>
+              <text x="804" y="70" class="node-sub" id="sub-response">Resume-only answer</text>
+            </g>
+
+            <!-- Node: Personal Documents -->
+            <g class="wf-node node-rose" id="node-docs">
+              <rect x="20" y="132" width="190" height="72" rx="14" />
+              <text x="115" y="162" class="node-title">Personal Docs</text>
+              <text x="115" y="182" class="node-sub" id="sub-docs">Resume PDF (4 pp.)</text>
+            </g>
+
+            <!-- Node: Local DB -->
+            <g class="wf-node node-blue" id="node-rag_db">
+              <rect x="346" y="132" width="230" height="72" rx="14" />
+              <text x="461" y="162" class="node-title">Local Database</text>
+              <text x="461" y="182" class="node-sub" id="sub-rag_db">SQLite Hybrid / DuckDB</text>
+              <text x="461" y="197" class="node-time" id="time-rag_db"></text>
+            </g>
+
+            <!-- Node: Calendar Tool -->
+            <g class="wf-node node-green" id="node-calendar">
+              <rect x="708" y="132" width="192" height="72" rx="14" />
+              <text x="804" y="162" class="node-title">Calendar Tool</text>
+              <text x="804" y="182" class="node-sub" id="sub-calendar">Calendly / Local Mock</text>
+              <text x="804" y="197" class="node-time" id="time-calendar"></text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Chat + Context Inspector Grid -->
+      <div class="chat-grid">
+        <div class="card chat-card">
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-assistant">
+              <div class="msg-meta">Personalized AI Agent · Strict Resume Grounding</div>
+              <div class="msg-body">
+                Hi! I am an AI agent strictly grounded on <strong>M Jaqulin Simran's attached 4-page resume</strong>.<br />
+                Ask me anything about her IT Asset Management experience, roles, skills, tools, KPIs, clients, education, or contact details — or ask to check/book interview slots via the Calendar Tool.
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-chips">
+            <button class="chip" data-q="Summarize M Jaqulin Simran's profile and years of experience">Profile Summary</button>
+            <button class="chip" data-q="What is her current role and key responsibilities?">Current Role</button>
+            <button class="chip" data-q="List all her skills and ITAM tools">Skills & Tools</button>
+            <button class="chip" data-q="Explain her PC Refresh Lead process and timelines">PC Refresh Process</button>
+            <button class="chip" data-q="What KPIs did she calculate as Analyst III?">Analyst III KPIs</button>
+            <button class="chip" data-q="What did she do at Standard Chartered Bank?">Standard Chartered</button>
+            <button class="chip" data-q="What are her education, awards, and contact details?">Education & Contact</button>
+            <button class="chip" data-q="Does she know Python or AWS?">Grounding Test (Python/AWS)</button>
+            <button class="chip chip-cal" data-q="Check available interview slots this week">Check Interview Slots</button>
+          </div>
+
+          <form id="chat-form" class="chat-input-bar">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask about M Jaqulin Simran's resume, or schedule an interview…"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="send-btn" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+
+        <aside class="card inspector-card">
+          <div class="card-header">
+            <h3>Retrieved Resume Context</h3>
+            <span class="badge" id="context-count">0 chunks</span>
+          </div>
+          <p class="hint">
+            Every answer is strictly grounded on these retrieved sections from the local database.
+          </p>
+          <div id="context-list" class="context-list">
+            <div class="empty-state">
+              Ask a question to inspect the exact resume chunks, relevance scores, and page citations returned by RAG.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERSONAL DOCUMENTS -->
+    <section id="tab-documents" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Indexed Personal Documents</h3>
+            <button class="btn btn-secondary btn-sm" id="reindex-btn">↻ Re-index DB</button>
+          </div>
+          <div id="doc-list" class="doc-list"></div>
+          <hr class="divider" />
+          <h4>Add Document (e.g. LinkedIn Profile, Cover Letter, Notes)</h4>
+          <p class="hint">Supports <code>.md</code>, <code>.txt</code>, <code>.json</code> (and <code>.pdf</code> if <code>pypdf</code> is installed).</p>
+          <form id="upload-form" class="upload-row">
+            <input type="file" id="upload-file" accept=".md,.txt,.json,.pdf" required />
+            <button type="submit" class="btn btn-primary btn-sm">Upload &amp; Index</button>
+          </form>
+          <div id="upload-msg" class="inline-msg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Stored RAG Chunks Preview</h3>
+            <span class="badge" id="total-chunks-badge">0</span>
+          </div>
+          <div id="all-chunks-list" class="chunks-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CALENDAR TOOL -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Available Interview Slots</h3>
+            <span class="pill pill-green" id="cal-provider-badge">Local Calendar</span>
+          </div>
+          <div id="availability-list" class="availability-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Book an Interview Slot</h3>
+          <form id="booking-form" class="form-stack">
+            <div class="form-row">
+              <label>Date
+                <input type="date" id="book-date" required />
+              </label>
+              <label>Time Slot
+                <select id="book-time">
+                  <option>10:00 AM IST</option>
+                  <option>11:30 AM IST</option>
+                  <option>02:30 PM IST</option>
+                  <option>04:00 PM IST</option>
+                  <option>05:30 PM IST</option>
+                </select>
+              </label>
+            </div>
+            <label>Meeting Title
+              <input type="text" id="book-title" value="Interview with M Jaqulin Simran" required />
+            </label>
+            <div class="form-row">
+              <label>Your Name
+                <input type="text" id="book-name" placeholder="e.g. Priya Nair" />
+              </label>
+              <label>Email
+                <input type="email" id="book-email" placeholder="recruiter@company.com" />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            <div id="booking-msg" class="inline-msg"></div>
+          </form>
+
+          <hr class="divider" />
+          <h3>Confirmed Bookings</h3>
+          <div id="bookings-list" class="bookings-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <h3>LLM Backend Configuration</h3>
+          <p class="hint">Keys entered here stay in server runtime memory for this session only (never saved to code).</p>
+          <form id="settings-form" class="form-stack">
+            <label>Active LLM Provider
+              <select id="set-provider">
+                <option value="local_grounded">Built-in Grounded RAG Engine (Offline / Zero API Key)</option>
+                <option value="gemini">Google Gemini API</option>
+                <option value="openai">OpenAI API</option>
+                <option value="claude">Anthropic Claude API</option>
+                <option value="custom">Custom OpenAI-Compatible / Ollama</option>
+              </select>
+            </label>
+
+            <div class="provider-box" data-provider="gemini">
+              <h4>Google Gemini</h4>
+              <label>Gemini API Key <input type="password" id="set-gemini-key" placeholder="AIza…" /></label>
+              <label>Model <input type="text" id="set-gemini-model" value="gemini-2.0-flash" /></label>
+            </div>
+
+            <div class="provider-box" data-provider="openai">
+              <h4>OpenAI</h4>
+              <label>OpenAI API Key <input type="password" id="set-openai-key" placeholder="sk-…" /></label>
+              <label>Model <input type="text" id="set-openai-model" value="gpt-4o-mini" /></label>
+              <label>Base URL <input type="text" id="set-openai-url" value="https://api.openai.com/v1" /></label>
+            </div>
+
+            <div class="provider-box" data-provider="claude">
+              <h4>Anthropic Claude</h4>
+              <label>Anthropic API Key <input type="password" id="set-anthropic-key" placeholder="sk-ant-…" /></label>
+              <label>Model <input type="text" id="set-anthropic-model" value="claude-3-5-sonnet-20241022" /></label>
+            </div>
+
+            <div class="provider-box" data-provider="custom">
+              <h4>Custom / Ollama (OpenAI-Compatible)</h4>
+              <label>Base URL <input type="text" id="set-custom-url" value="http://localhost:11434/v1" /></label>
+              <label>Model <input type="text" id="set-custom-model" value="llama3.1" /></label>
+              <label>API Key (optional) <input type="password" id="set-custom-key" placeholder="Optional" /></label>
+            </div>
+
+            <label>RAG Top-K Chunks Retrieved
+              <input type="number" id="set-topk" min="2" max="15" value="6" />
+            </label>
+
+            <hr class="divider" />
+            <h4>Calendly API v2 (Optional)</h4>
+            <label>Calendly Personal Access Token
+              <input type="password" id="set-calendly-key" placeholder="Leave blank for built-in local calendar" />
+            </label>
+            <label>Calendly Scheduling Link
+              <input type="url" id="set-calendly-url" placeholder="https://calendly.com/your-link" />
+            </label>
+
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <div id="settings-msg" class="inline-msg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Local Database Backends Status</h3>
+          <div id="db-info" class="db-info"></div>
+          <hr class="divider" />
+          <h3>How Grounding Is Enforced</h3>
+          <ul class="info-list">
+            <li>Every user question retrieves the highest-scoring resume sections using hybrid <strong>BM25 + Word/Character TF-IDF</strong> similarity with ITAM alias expansion (<code>SNow</code> ↔ <code>ServiceNow</code>, <code>PAV</code>, <code>COD</code>, <code>EDL</code>, <code>DQMS</code>, etc.).</li>
+            <li>The LLM system prompt forbids inventing details not present in the resume context (e.g. expected salary, notice period, unlisted skills like Python/AWS).</li>
+            <li>Every claim includes exact <code>[Page · Section]</code> citations and is auditable in the <strong>Retrieved Resume Context</strong> panel.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
